@@ -455,11 +455,12 @@
 <section class="page" id="page-roulette">
   <div class="card fade-in">
     <!-- Formulario oculto para enviar al correo -->
-<form id="correo-form" action="https://formspree.io/f/xlgywgwq" method="POST" style="display:none;">
-  <input type="text" name="Plan Seleccionado" id="form-plan">
-  <input type="text" name="Hora Seleccionada" id="form-hora">
-</form>
-    
+    <form id="correo-form" action="https://formspree.io/f/xaeolwad" method="POST" style="display:none;">
+      <input type="text" name="Nombre" id="form-nombre">
+      <input type="text" name="Plan Seleccionado" id="form-plan">
+      <input type="text" name="Hora Seleccionada" id="form-hora">
+    </form>
+
     <div class="card-corner tl"></div><div class="card-corner tr"></div>
     <div class="card-corner bl"></div><div class="card-corner br"></div>
 
@@ -516,12 +517,12 @@
     <div class="card-corner bl"></div><div class="card-corner br"></div>
 
     <div class="final-msg">
-      ponte putona,<br>
+      ponte preciosa, mas de lo que eres<br>
       estate lista a las <span class="final-time" id="final-time-text">?</span>
     </div>
 
     <div class="final-addr">
-      <span class="sym">📍dirección:</span> tu casa (pasaré por ti en la mothina)
+      <span class="sym">📍dirección:</span> nos vemos en la plaza, en nuestra banquita
     </div>
 
     <div class="gif-area">
@@ -531,8 +532,9 @@
 </section>
 
 <script>
-  //--- NOMBRE ---
-const UNLOCK_NAME = 'isabel'; // expected input, lowercase
+//--- NOMBRE ---
+
+const UNLOCK_NAME = 'aramsamsam'; // nombre que desbloquea el sitio, en minúsculas y sin acentos
 
 // --- Matrix rain background ---
 (function () {
@@ -595,7 +597,7 @@ function tryEnter() {
 }
 
 // --- Roulette ---
-const OPTIONS = ['🎬  cine', '🎡  juegos mecánicos', '☕  cafecito', '🧺  picnic', '🍔  fastfood', '🍣  sushi'];
+const OPTIONS = ['🎬  cine', '🎡  juegos mecánicos', '☕  cafecito', '🧺  picnic', '🍔  fastfood', '🍣  makis'];
 
 let rouletteResult = null;
 let spinning = false;
@@ -720,11 +722,18 @@ function confirmTime() {
   if (!selectedTime) return;
   document.getElementById('final-time-text').textContent = `${selectedTime}!`;
 
-  // 1. Rellenar el formulario oculto con las elecciones de Isabel
+  // 1. Obtener el nombre ingresado y formatear primera letra en mayúscula
+  const rawName = document.getElementById('name-input').value.trim();
+  const formattedName = rawName
+    ? rawName.charAt(0).toUpperCase() + rawName.slice(1).toLowerCase()
+    : UNLOCK_NAME.charAt(0).toUpperCase() + UNLOCK_NAME.slice(1);
+
+  // 2. Rellenar el formulario oculto con el nombre y las elecciones de la persona
+  document.getElementById('form-nombre').value = formattedName;
   document.getElementById('form-plan').value = rouletteResult;
   document.getElementById('form-hora').value = selectedTime;
 
-  // 2. Enviar los datos automáticamente a tu Formspree
+  // 3. Enviar los datos automáticamente a tu Formspree
   const form = document.getElementById('correo-form');
   fetch(form.action, {
     method: form.method,
